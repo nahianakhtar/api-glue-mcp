@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.api-glue/
+*.sqlite*
+*.log
+.DS_Store

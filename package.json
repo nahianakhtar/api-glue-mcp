@@ -1,0 +1,29 @@
+{
+  "name": "api-glue-mcp",
+  "version": "1.0.0",
+  "description": "TypeScript MCP v2 stdio server and deterministic webhook/API-glue engine with HMAC-SHA256 replay protection, SSRF allowlists, SQLite WAL idempotency, Dead-Letter Queue replay, circuit breakers, and zero-network offline tests.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "api-glue": "./dist/cli.js"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "test": "node --no-warnings --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "author": "Nahian Akhtar",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.7",
+    "typescript": "7.0.2"
+  }
+}
