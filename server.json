@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.nahianakhtar/api-glue-mcp",
+  "description": "TypeScript Node 22 @modelcontextprotocol/server@2.4.0 stdio MCP and webhook automation bridge with HMAC-SHA256 replay protection, SSRF allowlists, and SQLite WAL DLQ.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "api-glue-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
