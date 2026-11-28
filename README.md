@@ -4,15 +4,15 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](package.json)
 [![MCP TypeScript SDK](https://img.shields.io/badge/MCP-@modelcontextprotocol%2Fserver%202.4.0-141413.svg)](package.json)
 
-A guardrailed **TypeScript MCP v2 (`@modelcontextprotocol/server@2.4.0`) stdio server** and **deterministic webhook/API-glue CLI (`api-glue`)** engineered as a self-hosted replacement for brittle Zapier/Make webhook chains. Built on Node.js 22 native `node:sqlite` (`WAL` mode) and `zod@4.6.7`.
+A **TypeScript MCP v2 (`@modelcontextprotocol/server@2.4.0`) stdio server** and **idempotent webhook/API-glue CLI (`api-glue`)** engineered as a self-hosted replacement for brittle Zapier/Make webhook chains. Built on Node.js 22 native `node:sqlite` (`WAL` mode) and `zod@4.6.7`.
 
 ---
 
 ## Problem Solved
 
 - **Idempotent Webhook Ingestion**: Stores processed `eventId` keys and SHA-256 payload digests in embedded SQLite WAL so duplicate webhook deliveries return `deduplicated` with zero duplicate side effects.
-- **Deterministic Pre-Action Guardrails**: Verifies HMAC-SHA256 signatures (`crypto.timingSafeEqual`) with `±300s` replay protection, blocks SSRF (`http://`, loopback, RFC 1918, `169.254.169.254`, `::1`, embedded credentials) and unallowlisted hosts, and defaults to dry-run unless both `--allow-dispatch` and `apply=true` are set.
-- **Resilient Retry, Backoff & Dead-Letter Queue**: Honors `Retry-After` headers on HTTP `429`/`503`, applies deterministic exponential backoff, opens a circuit breaker after consecutive failures, captures failures in SQLite `dlq_events`, and supports controlled DLQ replay.
+- **Pre-Action Security Checks**: Verifies HMAC-SHA256 signatures (`crypto.timingSafeEqual`) with `±300s` replay protection, blocks SSRF (`http://`, loopback, RFC 1918, `169.254.169.254`, `::1`, embedded credentials) and unallowlisted hosts, and defaults to dry-run unless both `--allow-dispatch` and `apply=true` are set.
+- **Retry, Backoff & Dead-Letter Queue**: Honors `Retry-After` headers on HTTP `429`/`503`, applies bounded exponential backoff, opens a circuit breaker after consecutive failures, captures failures in SQLite `dlq_events`, and supports controlled DLQ replay.
 - **Secret-Scrubbed Audit Trail**: Appends every verification, dry-run, denial, dispatch, and DLQ event to JSONL (`JsonlAuditLog`) while redacting API keys, Bearer tokens, and email addresses.
 
 ---
