@@ -1,5 +1,7 @@
 # api-glue-mcp
 
+**Author:** **NAHIAN AKHTAR** · Senior AI Systems & QA Automation Engineer (New York, NY) · [nahianakhtar.github.io](https://nahianakhtar.github.io/)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](package.json)
 [![MCP TypeScript SDK](https://img.shields.io/badge/MCP-@modelcontextprotocol%2Fserver%202.4.0-141413.svg)](package.json)
